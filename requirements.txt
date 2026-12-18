@@ -1,0 +1,8 @@
+torch>=2.1
+numpy
+scikit-learn
+pandas
+einops
+wfdb
+pyedflib
+h5py
