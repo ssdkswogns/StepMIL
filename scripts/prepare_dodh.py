@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import zipfile
 from typing import Dict, List, Tuple
 
@@ -145,10 +146,12 @@ def main() -> None:
     ap.add_argument("--keep_raw", action="store_true", help="keep the h5 files extracted from --zip")
     args = ap.parse_args()
 
-    src = args.src
+    src, extracted = args.src, None
     if args.zip:
-        src = os.path.join(os.path.dirname(args.out.rstrip("/")), "raw")
-        os.makedirs(src, exist_ok=True)
+        # extract into a new directory next to --out, so that only files of this run are removed
+        parent = os.path.dirname(os.path.abspath(args.out))
+        os.makedirs(parent, exist_ok=True)
+        src = extracted = tempfile.mkdtemp(prefix="dodh_h5_", dir=parent)
         print(f"extracting {args.zip} -> {src}")
         with zipfile.ZipFile(args.zip) as z:
             z.extractall(src)
@@ -189,8 +192,8 @@ def main() -> None:
     with open(os.path.join(args.out, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=2)
 
-    if args.zip and not args.keep_raw:
-        shutil.rmtree(src, ignore_errors=True)
+    if extracted and not args.keep_raw:
+        shutil.rmtree(extracted, ignore_errors=True)
 
     total = sum(i["n_epochs"] for i in infos)
     print(f"wrote {args.out}/manifest.json: {len(infos)} records, {total} epochs "
