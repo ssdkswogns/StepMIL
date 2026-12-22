@@ -13,9 +13,6 @@ Hanyang University
 [![Project Page](https://img.shields.io/badge/Project-Page-1f6feb.svg?logo=githubpages&logoColor=white)](https://iclr2027stepmil.github.io/)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.34242-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.34242)
 [![Conference](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://iclr.cc/)
-[![Python](https://img.shields.io/badge/Python-3.9+-3776ab.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-ee4c2c.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
 </div>
 
